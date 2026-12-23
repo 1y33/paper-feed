@@ -15,6 +15,12 @@ backend/.venv/
 
 # local runtime data, caches & logs
 data/
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
 *.log
 .env
 .env.*
