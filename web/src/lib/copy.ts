@@ -1,0 +1,121 @@
+/** User-facing wording in one place, so components only lay out and wire behavior. */
+export const copy = {
+  brand: "GPU Paper Feed",
+  nav: {
+    viewsLabel: "Views",
+    keywordsLabel: "Keywords",
+  },
+  views: {
+    foryou: "For you",
+    latest: "Latest",
+    saved: "Saved",
+  },
+  search: {
+    placeholder: 'Search arXiv: cuda moe, "mega kernel", ti:triton',
+    submit: "Search",
+    back: "Feed",
+    resultsFor: (query: string) => `arXiv results for “${query}”`,
+    saveAsKeyword: "Save as keyword",
+  },
+  filters: {
+    hidden: "Off-topic hidden",
+    showing: "Showing off-topic",
+    title: (minScore: number) =>
+      `Papers scoring below ${minScore} on the GPU-domain relevance filter`,
+  },
+  refresh: {
+    fetching: "Fetching",
+    refresh: "Refresh",
+    lastFetch: (when: string) => `Last fetch ${when}`,
+    lastFetchTitle: (when: string) => `Last fetch: ${when}`,
+  },
+  theme: {
+    toDark: "Dark theme",
+    toLight: "Light theme",
+    toggleTitle: "Toggle theme (d)",
+  },
+  keywords: {
+    heading: "Keywords",
+    newPlaceholder: "New keyword…",
+    addAria: "Add keyword",
+    deleteAria: (query: string) => `Delete ${query}`,
+    savedBadgeTitle: (count: number, saved: number) =>
+      `${count} to read of ${saved} saved`,
+  },
+  feed: {
+    description:
+      "Ranked by domain score ★, freshness, keyword overlap and what you like, save and open. Papers you already handled sink; near-duplicates are spread out.",
+  },
+  saved: {
+    tabs: {
+      unread: "To read",
+      read: "Read",
+      all: (count: number) => `All (${count})`,
+    },
+    export: "Export BibTeX",
+  },
+  empty: {
+    saved: {
+      title: "Nothing saved yet",
+      text: "Press the bookmark on any paper (or s while reading an abstract) to keep it here.",
+    },
+    feed: {
+      title: "No papers",
+      text: "Add a keyword or hit Refresh to pull from arXiv.",
+    },
+  },
+  related: {
+    title: "Related papers",
+    back: "Back",
+  },
+  time: {
+    never: "never",
+    justNow: "just now",
+    minutes: (minutes: number) => `${minutes} min ago`,
+    hours: (hours: number) => `${hours} h ago`,
+  },
+  toasts: {
+    fetched: (count: number) => `Fetched ${count} new papers`,
+    keywordAdded: (query: string) => `Saved "${query}", fetching…`,
+    liked: "Liked: similar papers will rank higher",
+    disliked: "Similar papers will rank lower",
+    hidden: "Hidden: similar papers will rank lower",
+    savedForLater: "Saved for later",
+    removedFromSaved: "Removed from saved",
+    viewSaved: "View saved",
+    markedRead: "Marked as read",
+    movedToUnread: "Moved back to To read",
+    noteSaved: "Note saved",
+    undo: "Undo",
+  },
+  card: {
+    newBadge: "new",
+    readBadge: "read",
+    scoreTitle: "GPU-domain relevance score",
+    whyLabel: "Why this paper",
+    save: "Save",
+    saved: "Saved",
+    saveForLater: "Save for later",
+    removeFromSaved: "Remove from saved",
+    saveTitle: "Save for later (s)",
+    savedTitle: "Saved (s)",
+    openArxiv: "Open on arXiv",
+    openPdf: "Open PDF",
+    moreLikeThis: "More like this",
+    lessLikeThis: "Less like this",
+    lessLikeThisTitle: "Less like this (hides it)",
+    related: "Related",
+    arxiv: "arXiv",
+    pdf: "PDF",
+    readAbstract: (title: string) => `Read abstract: ${title}`,
+    firstPageAlt: (title: string) => `First page of ${title}`,
+    noteHeading: "Your note",
+    noteSavingHint: "saves when you click away",
+    markAsRead: "Mark as read",
+    read: "Read",
+    notePlaceholder: "Why it matters, what to try, which section to reread…",
+    abstract: "Abstract",
+    noAbstract: "No abstract available.",
+    noPreview: "no preview",
+  },
+} as const

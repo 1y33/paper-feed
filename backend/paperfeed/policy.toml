@@ -1,0 +1,149 @@
+# Domain policy for paper-feed.
+# Everything here is data, not code: copy this file, point POLICY_FILE=/path/to/copy.toml
+# at it, and override only the sections you want to change (lists replace, tables merge).
+
+[keywords]
+# Seeded into an empty database on first start.
+defaults = [
+  "cuda moe",
+  "mega kernel",
+  "gpu kernel compiler",
+  "triton kernel",
+  "flash attention",
+  "cuda kernel optimization",
+  "llm inference gpu",
+]
+
+[queries]
+# Unquoted multi-word terms matching these regexes become quoted phrases before expansion.
+phrases = [
+  "deep learning compilers?",
+  "mega kernels?",
+  "flash attention",
+  "mixture of experts",
+  "deep learning",
+  "large language models?",
+  "tensor cores?",
+  "kv cache",
+  "speculative decoding",
+  "operator fusion",
+  "kernel fusion",
+]
+
+# Every term also matches its variants in ti:/abs: searches.
+[[queries.expansions]]
+term = "moe"
+variants = ['"mixture of experts"']
+
+[[queries.expansions]]
+term = '"mixture of experts"'
+variants = ["moe"]
+
+[[queries.expansions]]
+term = '"mega kernel"'
+variants = ['"mega kernels"', "megakernel", "megakernels"]
+
+[[queries.expansions]]
+term = "megakernel"
+variants = ["megakernels", '"mega kernel"']
+
+[[queries.expansions]]
+term = '"flash attention"'
+variants = ["flashattention"]
+
+[[queries.expansions]]
+term = "flashattention"
+variants = ['"flash attention"']
+
+[[queries.expansions]]
+term = "llm"
+variants = ["llms", '"large language model"']
+
+[[queries.expansions]]
+term = "kernel"
+variants = ["kernels"]
+
+[[queries.expansions]]
+term = "compiler"
+variants = ["compilers", "compilation"]
+
+[[queries.expansions]]
+term = "gpu"
+variants = ["gpus"]
+
+[[queries.expansions]]
+term = '"deep learning compiler"'
+variants = [
+  '"deep learning compiler"', '"deep learning compilers"',
+  '"dl compiler"', '"dl compilers"',
+  '"ai compiler"', '"ai compilers"',
+  '"ml compiler"', '"ml compilers"',
+  '"tensor compiler"', '"tensor compilers"',
+  '"machine learning compiler"', '"machine learning compilers"',
+]
+
+[relevance]
+# Domain score for "GPU optimization / kernels / DL compilers / efficient inference systems",
+# tuned on 200 hand-labeled papers (precision 45% -> 78%, recall 94% at MIN_SCORE=10).
+# A term counts once: 2x if it appears in the title, 1x in the abstract, times the tier weight.
+# Terms are whitespace-separated regexes. Changing this table re-scores stored papers once
+# on the next start (the fingerprint is kept in the meta table).
+system_categories = ["cs.DC", "cs.AR", "cs.PF", "cs.PL", "cs.OS", "cs.MS"]
+system_category_bonus = 4
+
+[[relevance.tiers]]
+weight = 3
+terms = '''gpus? cuda kernels? triton ptx sass cutlass cute tensor.?cores? warps? shared.memory hbm nccl rocm hopper
+    blackwell h100 h200 b200 gb200 a100 mi300x? megakernels? persistent.kernels? cuda.graphs? flash.?attention
+    kv.?cache speculative.decoding expert.parallel\w* sparse.attention operator.fusion kernel.fusion
+    tensor.programs? npus? tpus? vram roofline'''
+
+[[relevance.tiers]]
+weight = 2
+terms = '''compilers? mlir tvm xla fus(?:ed|ion) tiling autotun\w* code.?gen\w* serving prefill quantiz\w* fp8 fp4
+    int4 mixture.of.experts moe all.?to.?all batching memory.bandwidth throughput accelerators? offload\w*
+    decoding inference.engine llm.inference'''
+
+[[relevance.tiers]]
+weight = 1
+terms = '''latency speedups? inference hardware runtime pytorch jax flops parallelism memory.footprint operators?
+    nvidia amd'''
+
+[[relevance.tiers]]
+weight = -4
+terms = '''quantum homomorphic fpgas? microcontrollers? high.level.synthesis medical clinical'''
+
+[ranking]
+# rank = quality x freshness x handled-sink, then a diversity pass.
+#   quality = base + domain_weight*domain + keyword_bonus*(extra keywords, capped) + taste_weight*taste
+#   domain  = 1 - exp(-score / domain_decay)           (no hard cap: star 60 still beats star 40)
+#   taste   = cosine to a Rocchio profile of liked/saved/opened/disliked papers, scaled -1..1
+#   freshness = 1 / (1 + age_days / half_life_days)    (hyperbolic: strong older papers still surface)
+#   handled papers sink by handled_sink so the feed shows what you have not looked at
+half_life_days = 7.0
+base_quality = 0.5
+min_quality = 0.05
+domain_weight = 3.0
+domain_decay = 25.0
+keyword_bonus = 0.4
+keyword_bonus_cap = 3
+taste_weight = 2.0
+handled_sink = 0.4
+taste_seen = 0.3
+taste_saved = 1.0
+taste_liked = 1.0
+taste_disliked = -0.5
+why_taste_threshold = 0.3
+# MMR diversity pass over the top candidates.
+diversify_top = 150
+diversity_penalty = 0.5
+sketch_terms = 40
+# Ignored when building tf-idf unigram/bigram features.
+stopwords = """the and for with from that this are was were been have has using use used our their
+    which these those into over under such than then also can its via based paper propose proposed show shows
+    results method methods approach new two one while when where both each more most other however across
+    through toward towards existing achieve achieves work enables"""
+
+[related]
+# Title words ignored when falling back to an arXiv title search.
+stopwords = """with from that this their into using via for and the over under based towards toward through"""

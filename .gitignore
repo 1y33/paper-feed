@@ -1,0 +1,25 @@
+# dependencies & build output
+node_modules/
+web/node_modules/
+web/dist/
+dist/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+backend/.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# local runtime data, caches & logs
+data/
+*.log
+.env
+.env.*
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/

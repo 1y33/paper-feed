@@ -1,0 +1,28 @@
+services:
+  paper-feed:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      FETCH_INTERVAL_HOURS: "3"
+      MAX_PER_KEYWORD: "100"
+      BACKFILL_SINCE: "2023"  # one-time history fetch back to this year; 0 = off
+      MIN_SCORE: "10"  # GPU-domain relevance cutoff; lower = more papers, more noise
+      HALF_LIFE_DAYS: "7"  # For-you feed: at N days old a paper keeps half its rank
+      THUMB_WORKERS: "3"  # background PDF->preview renderers
+      THUMB_PREFETCH: "120"  # newest on-topic papers warmed at startup; 0 = off
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:  # keep docker logs from growing forever
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,30 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 115
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "TID251", "BLE", "S110", "FBT", "ERA", "ASYNC", "C901"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"__future__.annotations".msg = "breaks runtime annotation consumers"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.per-file-ignores]
+# MCP tools are a flat registry of small closures whose arguments clients always pass by keyword.
+"paperfeed/mcp_server.py" = ["C901", "FBT001", "FBT002"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["paperfeed", "app.py"]
+
+[[tool.mypy.overrides]]
+module = ["pymupdf"]
+ignore_missing_imports = true

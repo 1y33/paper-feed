@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "paper-feed": {
+      "type": "http",
+      "url": "http://127.0.0.1:8787/mcp",
+      "description": "Self-hosted arXiv paper feed: track keywords, browse the ranked feed, read full paper PDFs and save notes.",
+      "timeout": 120
+    }
+  }
+}

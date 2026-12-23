@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GPU Paper Feed">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e40af"/>
+      <stop offset="0.55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="page" x1="24" y1="14" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <!-- rounded tile with soft sheen -->
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="15" fill="url(#sheen)"/>
+
+  <!-- queued pages behind the top sheet -->
+  <rect x="17" y="18" width="25" height="32" rx="4" fill="#bae6fd" opacity="0.42" transform="rotate(-7 29 34)"/>
+  <rect x="20" y="15.5" width="25" height="33" rx="4" fill="#e0f2fe" opacity="0.55" transform="rotate(-3.5 32 32)"/>
+
+  <!-- front page with folded corner -->
+  <g filter="url(#shadow)">
+    <path d="M25.5 13.5h13L48 22.5v25a4 4 0 0 1-4 4H25.5a4 4 0 0 1-4-4V17.5a4 4 0 0 1 4-4Z" fill="url(#page)"/>
+  </g>
+  <path d="M38.5 13.5 48 22.5h-6.2a3.3 3.3 0 0 1-3.3-3.3Z" fill="#bae6fd"/>
+
+  <!-- feed lines -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M27.5 28h13" stroke="#1d4ed8" stroke-width="2.6"/>
+    <path d="M27.5 34h13" stroke="#0284c7" stroke-width="2.6"/>
+    <path d="M27.5 40h7.5" stroke="#38bdf8" stroke-width="2.6"/>
+  </g>
+
+  <!-- attention spark -->
+  <path d="M48 38.6c.85 3 1.8 3.95 4.8 4.8-3 .85-3.95 1.8-4.8 4.8-.85-3-1.8-3.95-4.8-4.8 3-.85 3.95-1.8 4.8-4.8Z" fill="#fde68a"/>
+</svg>
