@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useServerStatus } from "@/hooks/use-server-status"
 import { api, type Keyword, type Paper } from "@/lib/api"
-import { PAGE_SIZE } from "@/lib/constants"
+import { PAGE_SIZE, TIMELINE_KEY } from "@/lib/constants"
 import { copy } from "@/lib/copy"
 import { buildViews, type SavedFilter, type View } from "@/lib/views"
 import { readPreviousVisit } from "@/lib/visit"
@@ -49,6 +49,13 @@ export function App() {
   const [active, setActive] = useState<View>("foryou")
   const [savedFilter, setSavedFilter] = useState<SavedFilter>("unread")
   const [showOff, setShowOff] = useState(false)
+  const [groupByDay, setGroupByDay] = useState(() => {
+    try {
+      return localStorage.getItem(TIMELINE_KEY) === "1"
+    } catch {
+      return false
+    }
+  })
   // local edits (votes, saves, notes) layered over whatever list is showing; they mirror the server
   const [patch, setPatch] = useState<Record<string, Patch>>({})
   const [papers, setPapers] = useState<Paper[]>([])
@@ -73,6 +80,13 @@ export function App() {
   useEffect(() => {
     actionState.current = { active, savedFilter, searchOpen: search !== null }
   }, [active, savedFilter, search])
+  useEffect(() => {
+    try {
+      localStorage.setItem(TIMELINE_KEY, groupByDay ? "1" : "0")
+    } catch {
+      // storage unavailable: keep the in-memory preference only
+    }
+  }, [groupByDay])
   useEffect(() => {
     papersRef.current = papers
   }, [papers])
@@ -380,6 +394,8 @@ export function App() {
         showOff={showOff}
         minScore={minScore}
         onToggleShowOff={() => setShowOff((value) => !value)}
+        groupByDay={groupByDay}
+        onToggleGroupByDay={() => setGroupByDay((value) => !value)}
         running={status.running}
         lastRun={status.lastRun}
         onRefresh={refresh}
@@ -435,6 +451,7 @@ export function App() {
                 loading={search.loading}
                 actions={actions}
                 previousVisit={PREVIOUS_VISIT}
+                groupByDay={groupByDay}
               />
             </>
           ) : (
@@ -483,6 +500,7 @@ export function App() {
                 actions={actions}
                 previousVisit={PREVIOUS_VISIT}
                 empty={active === "saved" ? "saved" : "feed"}
+                groupByDay={groupByDay}
               />
               {more && papers.length > 0 && (
                 <LoadMore onHit={loadMore} loading={loading} />

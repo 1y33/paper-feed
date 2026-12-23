@@ -1,5 +1,6 @@
 import type { RefObject } from "react"
 import {
+  CalendarDaysIcon,
   EyeIcon,
   EyeOffIcon,
   MoonIcon,
@@ -18,6 +19,7 @@ import {
 } from "@/components/ui/input-group"
 import { Spinner } from "@/components/ui/spinner"
 import type { Keyword } from "@/lib/api"
+import { ASSET_VERSION } from "@/lib/constants"
 import { copy } from "@/lib/copy"
 import { formatAgo } from "@/lib/format"
 import { isViewSelected, type View, type ViewItem } from "@/lib/views"
@@ -30,6 +32,8 @@ type Props = {
   showOff: boolean
   minScore: number
   onToggleShowOff: () => void
+  groupByDay: boolean
+  onToggleGroupByDay: () => void
   running: boolean
   lastRun: number | null
   onRefresh: () => void
@@ -50,6 +54,8 @@ export function AppHeader({
   showOff,
   minScore,
   onToggleShowOff,
+  groupByDay,
+  onToggleGroupByDay,
   running,
   lastRun,
   onRefresh,
@@ -65,7 +71,7 @@ export function AppHeader({
     <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
       <div className="flex items-center gap-3 px-4 py-3">
         <img
-          src="/logo.svg"
+          src={"/logo.svg?v=" + ASSET_VERSION}
           alt=""
           className="size-8 rounded-[10px] shadow-sm"
         />
@@ -98,6 +104,15 @@ export function AppHeader({
             </InputGroupAddon>
           </InputGroup>
         </form>
+        <Button
+          variant={groupByDay ? "secondary" : "outline"}
+          onClick={onToggleGroupByDay}
+          title={copy.timeline.toggleTitle}
+          aria-pressed={groupByDay}
+        >
+          <CalendarDaysIcon data-icon="inline-start" />
+          <span className="hidden lg:inline">{copy.timeline.toggle}</span>
+        </Button>
         <Button
           variant={showOff ? "secondary" : "outline"}
           onClick={onToggleShowOff}

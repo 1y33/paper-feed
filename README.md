@@ -240,6 +240,13 @@ de-duplicated:
 - **Already handled**: papers you voted, saved or opened sink (×0.4)
 - **Diversity**: near-duplicates in the top 150 are spread out (MMR)
 
+## Timeline
+
+The **Timeline** button in the header groups every paper list (For you, Latest, keyword, search and
+Saved) by publication day, newest first, with a divider per day such as
+`Today · Tue, Dec 22, 2026   12 papers` so you can see what was posted each day. The preference is
+remembered in the browser.
+
 ## Saved papers
 Bookmark any card (or press `s` with the abstract open). The **Saved** view has To read / Read tabs,
 a note per paper, and **Export BibTeX** (`/api/saved/export.bib`). Saving counts as a 👍 for ranking.

@@ -74,6 +74,14 @@ export const copy = {
     minutes: (minutes: number) => `${minutes} min ago`,
     hours: (hours: number) => `${hours} h ago`,
   },
+  timeline: {
+    toggle: "Timeline",
+    toggleTitle: "Group papers by the day they were posted",
+    today: "Today",
+    yesterday: "Yesterday",
+    undated: "Undated",
+    papers: (count: number) => count + (count === 1 ? " paper" : " papers"),
+  },
   toasts: {
     fetched: (count: number) => `Fetched ${count} new papers`,
     keywordAdded: (query: string) => `Saved "${query}", fetching…`,

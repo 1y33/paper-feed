@@ -55,7 +55,8 @@ class CachedStaticFiles(StaticFiles):
         if response.status_code == 200:
             if path.startswith("assets/"):
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
-            elif path in (".", "index.html"):
+            else:
+                # index.html, icons, manifest: revalidate so new builds show up on reload
                 response.headers["Cache-Control"] = "no-cache"
         return response
 

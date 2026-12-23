@@ -12,6 +12,7 @@ import { Spinner } from "@/components/ui/spinner"
 import type { Paper } from "@/lib/api"
 import { GRID_CLASS, SKELETON_CARDS } from "@/lib/constants"
 import { copy } from "@/lib/copy"
+import { groupByPublicationDay } from "@/lib/timeline"
 import { isNewPaper } from "@/lib/visit"
 
 type Props = {
@@ -20,6 +21,7 @@ type Props = {
   actions: CardActions
   previousVisit: number
   empty?: keyof typeof copy.empty
+  groupByDay?: boolean
 }
 
 export const PaperGrid = memo(function PaperGrid({
@@ -28,6 +30,7 @@ export const PaperGrid = memo(function PaperGrid({
   actions,
   previousVisit,
   empty = "feed",
+  groupByDay = false,
 }: Props) {
   if (loading && !papers.length)
     return (
@@ -46,15 +49,35 @@ export const PaperGrid = memo(function PaperGrid({
         </EmptyHeader>
       </Empty>
     )
+
+  const renderCard = (paper: Paper) => (
+    <PaperCard
+      key={paper.id}
+      paper={paper}
+      isNew={isNewPaper(paper, previousVisit)}
+      {...actions}
+    />
+  )
+
+  if (!groupByDay)
+    return <div className={GRID_CLASS}>{papers.map(renderCard)}</div>
+
+  const groups = groupByPublicationDay(papers)
   return (
-    <div className={GRID_CLASS}>
-      {papers.map((paper) => (
-        <PaperCard
-          key={paper.id}
-          paper={paper}
-          isNew={isNewPaper(paper, previousVisit)}
-          {...actions}
-        />
+    <div className="flex flex-col gap-8">
+      {groups.map((group) => (
+        <section key={group.date} className="flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <span className="shrink-0 text-sm font-semibold">
+              {group.label}
+            </span>
+            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+              {copy.timeline.papers(group.papers.length)}
+            </span>
+            <span className="h-px flex-1 bg-border" aria-hidden="true" />
+          </div>
+          <div className={GRID_CLASS}>{group.papers.map(renderCard)}</div>
+        </section>
       ))}
     </div>
   )
